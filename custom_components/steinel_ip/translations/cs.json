@@ -1,0 +1,40 @@
+{
+  "config": {
+    "flow_title": "STEINEL {host}",
+    "step": {
+      "user": {
+        "title": "Najít senzor",
+        "data": {
+          "host": "Místní IPv4 adresa senzoru"
+        }
+      },
+      "pair": {
+        "title": "Připojit k MQTT",
+        "description": "Ověř otisk HTTPS v nastavení senzoru {host} před zadáním hesel. SHA-256 `{pin}`\n\nPoužij stejný broker jako HA a samostatný účet senzoru. TLS potřebuje certifikát CA nahraný v senzoru. Bez TLS se heslo MQTT i měření přenášejí nešifrovaně.",
+        "data": {
+          "password": "Administrátorské heslo senzoru",
+          "broker": "IP nebo název MQTT brokeru v síti",
+          "username": "Uživatel MQTT",
+          "mqtt_password": "Heslo MQTT",
+          "tls": "TLS s ověřením (8883), jinak 1883",
+          "confirm": "Otisk souhlasí. Povolit MQTT a Discovery na senzoru."
+        }
+      }
+    },
+    "error": {
+      "confirm": "Potvrď otisk a nastavení.",
+      "connect": "Ověř IPv4 a dostupnost HTTPS.",
+      "auth": "Ověř heslo správce senzoru.",
+      "mqtt": "Nejdřív nastav integraci MQTT v HA.",
+      "failed": "Ověř připojení a stav MQTT v senzoru před opakováním."
+    },
+    "abort": {
+      "unsupported": "Tento senzor nepodporuje požadované nastavení.",
+      "existing": "Senzor již má nastavení MQTT. Zkontroluj je ve webovém rozhraní.",
+      "already_configured": "Senzor již byl přidán."
+    },
+    "create_entry": {
+      "default": "Nastavení uloženo. Ověř připojení a entity v integraci MQTT."
+    }
+  }
+}

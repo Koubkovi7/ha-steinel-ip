@@ -1,0 +1,40 @@
+{
+  "config": {
+    "flow_title": "STEINEL {host}",
+    "step": {
+      "user": {
+        "title": "Find sensor",
+        "data": {
+          "host": "Sensor LAN IPv4 address"
+        }
+      },
+      "pair": {
+        "title": "Connect to MQTT",
+        "description": "Check the HTTPS fingerprint in sensor settings for {host} before entering passwords. SHA-256 `{pin}`\n\nUse the HA broker and a dedicated sensor account. TLS requires a CA certificate installed on the sensor. Without TLS the MQTT password and measurements travel unencrypted.",
+        "data": {
+          "password": "Sensor administrator password",
+          "broker": "MQTT broker LAN IP or hostname",
+          "username": "MQTT username",
+          "mqtt_password": "MQTT password",
+          "tls": "Verified TLS (8883), otherwise 1883",
+          "confirm": "Fingerprint matches. Enable MQTT and Discovery on sensor."
+        }
+      }
+    },
+    "error": {
+      "confirm": "Confirm fingerprint and setup.",
+      "connect": "Check IPv4 and HTTPS connectivity.",
+      "auth": "Check sensor administrator password.",
+      "mqtt": "Configure MQTT in HA first.",
+      "failed": "Check connectivity and sensor MQTT settings before retrying."
+    },
+    "abort": {
+      "unsupported": "Unsupported sensor settings.",
+      "existing": "Existing MQTT configuration detected. Check sensor web settings.",
+      "already_configured": "Sensor already added."
+    },
+    "create_entry": {
+      "default": "Settings saved. Verify connection and entities in MQTT."
+    }
+  }
+}
