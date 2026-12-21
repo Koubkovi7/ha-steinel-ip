@@ -40,7 +40,7 @@ async def fingerprint(host):
         _, writer = await asyncio.open_connection(host, 443, ssl=context)
         try:
             cert = writer.get_extra_info("ssl_object").getpeercert(binary_form=True)
-            return hashlib.sha256(cert).hexdigest(":")
+            return hashlib.sha256(cert).digest().hex(":")
         finally:
             writer.close()
 

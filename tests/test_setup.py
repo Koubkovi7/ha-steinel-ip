@@ -3,7 +3,7 @@ from unittest import IsolatedAsyncioTestCase
 from unittest.mock import AsyncMock, Mock, patch
 
 from custom_components.steinel_ip.config_flow import SteinelFlow
-from custom_components.steinel_ip.device import settings
+from custom_components.steinel_ip.device import fingerprint, settings
 
 
 class SetupTests(IsolatedAsyncioTestCase):
@@ -42,3 +42,13 @@ class SetupTests(IsolatedAsyncioTestCase):
         with self.assertRaises(ValueError):
             await SteinelFlow._apply(self.flow, self.form)
         self.flow.async_create_entry.assert_not_called()
+
+    async def test_fingerprint(self):
+        import hashlib
+        writer = Mock()
+        writer.get_extra_info.return_value.getpeercert.return_value = b"abc"
+        with patch("asyncio.open_connection", return_value=(None, writer)):
+            pin = await fingerprint("sensor.local")
+        self.assertEqual(len(pin.split(":")), 32)
+        self.assertEqual(pin.replace(":", ""), hashlib.sha256(b"abc").hexdigest())
+        writer.close.assert_called_once()
